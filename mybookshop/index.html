@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookStore | Kitoblar do‘koni</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>BookStore</h1>
+  <div class="login-link" id="loginLink">
+    <button onclick="openLogin()">Kirish</button>
+  </div>
+  <div class="login-link hidden" id="adminPanelLink">
+    <button class="admin-btn" onclick="openAdmin()">Admin Panel</button>
+    <button class="btn-light" onclick="logout()">Chiqish</button>
+  </div>
+</header>
+<div class="container">
+  <div id="catalog" class="section">
+    <input type="search" id="searchBook" class="input_full" placeholder="Kitoblarni qidirish..." oninput="searchBooks()">
+    <div class="cards" id="bookList"></div>
+  </div>
+  <div id="adminPanel" class="section hidden">
+    <h2>Kitoblarni boshqarish</h2>
+    <input type="search" id="adminSearchBook" class="input_full" placeholder="Kitoblarni qidirish" oninput="searchAdminBooks()">
+    <div class="admin-btns">
+      <button class="btn" id="addBookBtn">Kitob qo‘shish</button>
+      <button class="btn" id="showStatsBtn">Sotuvlar statistikasi</button>
+    </div>
+    <div class="cards" id="admBookList"></div>
+    <div id="salesStats" class="hidden">
+      <h2>Sotuvlar statistikasi</h2>
+      <label for="periodSelect">Davr:</label>
+      <select id="periodSelect" onchange="showSalesStats()">
+        <option value="day">Kunlik</option>
+        <option value="week">Haftalik</option>
+        <option value="month">Oylik</option>
+      </select>
+      <div style="margin-top:10px;">
+        <button class="btn danger" id="clearStatsBtn" onclick="clearSalesStats()">Statistikani tozalash</button>
+      </div>
+      <div id="salesTable"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Login Modal -->
+<div id="loginModalBg" class="modal-bg hidden">
+  <div class="modal">
+    <h2>Admin uchun kirish</h2>
+    <input id="login" placeholder="Login">
+    <input id="password" type="password" placeholder="Parol">
+    <div class="form-actions">
+      <button class="btn" id="loginBtn">Kirish</button>
+      <button class="btn btn-light" onclick="closeLogin()">Bekor qilish</button>
+    </div>
+    <p id="loginErr" class="error"></p>
+  </div>
+</div>
+
+<!-- Book Modal -->
+<div id="bookModalBg" class="modal-bg hidden">
+  <div class="modal">
+    <h3 id="modalTitle">Kitob qo‘shish</h3>
+    <form onsubmit="event.preventDefault();saveBook();">
+      <div class="form-group"><input id="bookName" placeholder="Kitob nomi"></div>
+      <div class="form-group"><input id="bookPrice" type="number" placeholder="Narxi (so‘m)"></div>
+      <div class="form-group"><input id="bookQty" type="number" placeholder="Soni"></div>
+      <div class="form-group"><input id="bookImg" placeholder="Muqova havolasi (jpg/png)"></div>
+      <div class="form-group"><textarea id="bookDesc" placeholder="Tavsifi"></textarea></div>
+      <div class="form-actions">
+        <button class="btn" id="saveBookBtn">Saqlash</button>
+        <button class="btn btn-light" onclick="closeBookModal()">Bekor qilish</button>
+      </div>
+      <span id="modalErr" class="error"></span>
+    </form>
+  </div>
+</div>
+
+<!-- Sell Modal -->
+<div id="sellModalBg" class="modal-bg hidden">
+  <div class="modal">
+    <h3>Kitobni sotish</h3>
+    <div id="sellBookInfo"></div>
+    <input id="sellQty" type="number" min="1" placeholder="Miqdor">
+    <div class="form-actions">
+      <button class="btn" id="doSellBtn">Sotish</button>
+      <button class="btn btn-light" onclick="closeSellModal()">Bekor qilish</button>
+    </div>
+    <span id="sellModalErr" class="error"></span>
+  </div>
+</div>
+
+<footer>BookStore — MushkSulton</footer>
+<script src="script.js"></script>
+</body>
+</html>
